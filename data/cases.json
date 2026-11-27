@@ -1,0 +1,200 @@
+{
+ "_comment": "Six authored cases. Each scene is four rooms (zones 0-3: top left, top right, bottom left, bottom right) with five spots in each (0-3 near the corners, 4 in the middle). Suspects walk scripted paths: [time, zone, spot] keyframes over one minute. Events happen at a time, in a room: the detective sees one only if standing in that room at that moment. Objects can be inspected in the room; what they show depends on the time. The solution is exact: the culprit, the decisive moment (an event) and one of the accepted pieces of evidence.",
+ "cases": [
+  {"id": "c1", "title": "The Moonstone", "place": "City Museum", "start_zone": 0,
+   "intro": "Closing time at the museum. By the end of this minute, the Moonstone will be a fake. Watch, rewind, and find out who swapped it.",
+   "zones": [{"name": "Lobby", "kind": "hall"}, {"name": "Gallery", "kind": "gallery"}, {"name": "Cloakroom", "kind": "store"}, {"name": "Office", "kind": "office"}],
+   "suspects": [
+    {"id": "vale", "name": "Ms Vale", "role": "the curator", "shape": "circle", "color": "D76B72",
+     "path": [[0, 3, 0], [30, 3, 0], [33, 1, 3], [40, 1, 3], [43, 3, 1], [60, 3, 1]]},
+    {"id": "osei", "name": "Mr Osei", "role": "the night guard", "shape": "square", "color": "5B8FD6",
+     "path": [[0, 1, 1], [26, 1, 1], [29, 0, 0], [50, 0, 0], [53, 1, 1], [60, 1, 1]]},
+    {"id": "finch", "name": "Mr Finch", "role": "a late visitor", "shape": "triangle", "color": "6FB58A",
+     "path": [[0, 0, 1], [5, 1, 2], [20, 1, 2], [24, 2, 0], [44, 2, 0], [48, 0, 3], [60, 0, 3]]}
+   ],
+   "events": [
+    {"id": "e1", "t": 8, "actor": "finch", "zone": 1, "kind": "action", "text": "Mr Finch leans right up to the Moonstone's case and takes a photo."},
+    {"id": "e2", "t": 14, "actor": "vale", "zone": 3, "kind": "talk", "text": "Ms Vale, on the phone: \"Yes - insured for twice what it's worth.\""},
+    {"id": "e3", "t": 28, "actor": "osei", "zone": 0, "kind": "move", "text": "Mr Osei leaves the gallery for a coffee in the lobby. The gallery is empty."},
+    {"id": "e4", "t": 30, "actor": "finch", "zone": 2, "kind": "action", "text": "Mr Finch hangs up his coat. His hands are empty."},
+    {"id": "e5", "t": 37, "actor": "vale", "zone": 1, "kind": "action", "text": "Ms Vale unlocks the case with her own key and swaps the stone for a glass copy."},
+    {"id": "e6", "t": 46, "actor": "vale", "zone": 3, "kind": "action", "text": "Ms Vale slips something into her desk drawer and locks it."},
+    {"id": "e7", "t": 56, "actor": "osei", "zone": 1, "kind": "talk", "text": "Mr Osei: \"Funny - the Moonstone looks duller than it did this morning.\""}
+   ],
+   "objects": [
+    {"id": "case", "zone": 1, "spot": 4, "name": "Display case", "states": [[0, "The Moonstone glows inside. Locked.", ""], [38, "The stone looks flat and glassy now. Still locked.", "k_fake"]]},
+    {"id": "drawer", "zone": 3, "spot": 2, "name": "Desk drawer", "states": [[0, "Unlocked and empty.", ""], [47, "Locked. Something glints through the keyhole.", "k_drawer"]]},
+    {"id": "coat", "zone": 2, "spot": 3, "name": "Finch's coat", "states": [[0, "An empty peg.", ""], [31, "Only a museum guide and a sandwich.", "k_coat"]]}
+   ],
+   "clues": {
+    "k_fake": {"kind": "object", "text": "After 0:38 the Moonstone in the case is glass."},
+    "k_drawer": {"kind": "object", "text": "From 0:47 Ms Vale's drawer is locked, with something glinting inside."},
+    "k_coat": {"kind": "object", "text": "Mr Finch's coat holds nothing but a guide and a sandwich."}
+   },
+   "solution": {"culprit": "vale", "moment": "e5", "evidence": ["k_drawer", "e2"]},
+   "reveal": "Freeze at 0:37. The guard has just left, the only key is on Ms Vale's chain - and the stone she lifts out is the real one. Mr Finch, the obvious suspect, was in the cloakroom the whole time.",
+   "wrong": {"finch": "Mr Finch was in the cloakroom from 0:24 to 0:44. Who was in the gallery then?", "osei": "Mr Osei was drinking coffee in the lobby while it happened."}},
+
+  {"id": "c2", "title": "The Vanishing Cake", "place": "Village Bake-Off", "start_zone": 1,
+   "intro": "The prize cake was on the judges' table at the start of this minute. At the end, it's gone. Somebody took it.",
+   "zones": [{"name": "Kitchen", "kind": "kitchen"}, {"name": "Judges' table", "kind": "hall"}, {"name": "Pantry", "kind": "store"}, {"name": "Back door", "kind": "yard"}],
+   "suspects": [
+    {"id": "bo", "name": "Bo", "role": "the baker of the cake", "shape": "circle", "color": "EAA961",
+     "path": [[0, 0, 0], [12, 0, 0], [15, 1, 2], [19, 1, 2], [22, 2, 1], [40, 2, 1], [43, 3, 0], [60, 3, 0]]},
+    {"id": "pip", "name": "Pip", "role": "Bo's rival", "shape": "square", "color": "D76B72",
+     "path": [[0, 1, 3], [25, 1, 3], [28, 0, 2], [60, 0, 2]]},
+    {"id": "ada", "name": "Judge Ada", "role": "the head judge", "shape": "triangle", "color": "5B8FD6",
+     "path": [[0, 3, 1], [30, 3, 1], [33, 1, 0], [60, 1, 0]]}
+   ],
+   "events": [
+    {"id": "e1", "t": 6, "actor": "pip", "zone": 1, "kind": "talk", "text": "Pip, loudly: \"That cake will never win. It's leaning like a tower.\""},
+    {"id": "e2", "t": 10, "actor": "bo", "zone": 0, "kind": "talk", "text": "Bo, muttering at the oven: \"It sank. It sank in the middle. They'll laugh at me.\""},
+    {"id": "e3", "t": 17, "actor": "bo", "zone": 1, "kind": "action", "text": "Bo lifts the cake off the judges' table under a tea towel."},
+    {"id": "e4", "t": 30, "actor": "bo", "zone": 2, "kind": "action", "text": "Bo tucks a towel-covered bundle behind the flour sacks."},
+    {"id": "e5", "t": 34, "actor": "ada", "zone": 1, "kind": "talk", "text": "Judge Ada: \"The cake! Who's taken the cake?\""},
+    {"id": "e6", "t": 48, "actor": "bo", "zone": 3, "kind": "talk", "text": "Bo, at the back door: \"Pip must have taken it. Pip's always hated me.\""}
+   ],
+   "objects": [
+    {"id": "table", "zone": 1, "spot": 4, "name": "Judges' table", "states": [[0, "A tall cake sits in the middle, leaning slightly.", ""], [18, "An empty plate and a few crumbs.", "k_plate"]]},
+    {"id": "sacks", "zone": 2, "spot": 2, "name": "Flour sacks", "states": [[0, "Just flour.", ""], [31, "Behind the sacks: a towel over a sunken cake.", "k_hidden"]]},
+    {"id": "oven", "zone": 0, "spot": 1, "name": "Oven", "states": [[0, "Still warm. A cake tin with a dent in the middle of its crust mark.", "k_tin"]]}
+   ],
+   "clues": {
+    "k_plate": {"kind": "object", "text": "From 0:18 the cake plate is empty."},
+    "k_hidden": {"kind": "object", "text": "After 0:31 a sunken cake is hidden behind the flour sacks."},
+    "k_tin": {"kind": "object", "text": "Bo's cake tin shows the cake sank in the middle."}
+   },
+   "solution": {"culprit": "bo", "moment": "e3", "evidence": ["k_hidden", "e2"]},
+   "reveal": "Freeze at 0:17. The person carrying the cake away is the person who baked it. It sank, Bo was ashamed, and blaming Pip seemed easier than a sunken sponge.",
+   "wrong": {"pip": "Pip never leaves the kitchen after 0:28 - and was across the room when the cake went.", "ada": "Judge Ada was outside until 0:33. The cake was gone by then."}},
+
+  {"id": "c3", "title": "The Stopped Clock", "place": "Ferrywater Station", "start_zone": 0,
+   "intro": "The station clock stops at 0:42 and the 6:05 train leaves late. Was it an accident?",
+   "zones": [{"name": "Platform", "kind": "hall"}, {"name": "Clock tower", "kind": "tower"}, {"name": "Ticket office", "kind": "office"}, {"name": "Waiting room", "kind": "lounge"}],
+   "suspects": [
+    {"id": "marsh", "name": "Mr Marsh", "role": "the stationmaster", "shape": "circle", "color": "5B8FD6",
+     "path": [[0, 2, 0], [36, 2, 0], [38, 0, 1], [60, 0, 1]]},
+    {"id": "rook", "name": "Rook", "role": "the clock mender", "shape": "square", "color": "EAA961",
+     "path": [[0, 3, 2], [20, 3, 2], [23, 1, 0], [30, 1, 0], [33, 3, 2], [60, 3, 2]]},
+    {"id": "lark", "name": "Miss Lark", "role": "a passenger in a hurry", "shape": "triangle", "color": "D76B72",
+     "path": [[0, 3, 1], [34, 3, 1], [37, 1, 3], [44, 1, 3], [47, 0, 2], [60, 0, 2]]}
+   ],
+   "events": [
+    {"id": "e1", "t": 9, "actor": "lark", "zone": 3, "kind": "talk", "text": "Miss Lark, to nobody: \"If that train leaves on time, I lose everything.\""},
+    {"id": "e2", "t": 26, "actor": "rook", "zone": 1, "kind": "action", "text": "Rook oils the clock's gears and checks the time. All in order."},
+    {"id": "e3", "t": 40, "actor": "lark", "zone": 1, "kind": "action", "text": "Miss Lark wedges her hairpin into the clock's gears."},
+    {"id": "e4", "t": 42, "actor": "lark", "zone": 1, "kind": "move", "text": "The clock stops. Miss Lark hurries down the stairs."},
+    {"id": "e5", "t": 52, "actor": "marsh", "zone": 0, "kind": "talk", "text": "Mr Marsh, staring up: \"The clock's stopped! Hold the train!\""}
+   ],
+   "objects": [
+    {"id": "gears", "zone": 1, "spot": 4, "name": "Clock gears", "states": [[0, "Turning smoothly, freshly oiled.", ""], [41, "Jammed. A hairpin is wedged between two teeth.", "k_pin"]]},
+    {"id": "ticket", "zone": 2, "spot": 1, "name": "Ticket ledger", "states": [[0, "One ticket for the 6:05, sold to 'L. Lark', marked LATE ARRIVAL CLAIM.", "k_claim"]]},
+    {"id": "bench", "zone": 3, "spot": 1, "name": "Waiting room bench", "states": [[0, "A newspaper.", ""], [35, "A newspaper, and a hairpin case - one pin missing.", "k_case"]]}
+   ],
+   "clues": {
+    "k_pin": {"kind": "object", "text": "From 0:41 a hairpin jams the clock's gears."},
+    "k_claim": {"kind": "object", "text": "Miss Lark's ticket is marked for a late-arrival claim."},
+    "k_case": {"kind": "object", "text": "Miss Lark left a hairpin case on the bench with one pin missing."}
+   },
+   "solution": {"culprit": "lark", "moment": "e3", "evidence": ["k_case"]},
+   "reveal": "Freeze at 0:40. The clock mender left at 0:33 with the gears running sweetly. The hand in the gears belongs to the passenger who needed the train to be late.",
+   "wrong": {"rook": "Rook left the tower at 0:33. The clock ran fine until 0:42.", "marsh": "Mr Marsh never climbs the tower: he's in the ticket office and then on the platform."}},
+
+  {"id": "c4", "title": "Lights Out", "place": "The Little Lyric Theatre", "start_zone": 2,
+   "intro": "Halfway through the minute every light in the theatre goes out, and the lead actor's lines go missing.",
+   "zones": [{"name": "Stage", "kind": "stage"}, {"name": "Fuse room", "kind": "store"}, {"name": "Dressing room", "kind": "lounge"}, {"name": "Stalls", "kind": "hall"}],
+   "suspects": [
+    {"id": "rex", "name": "Rex", "role": "the leading man", "shape": "circle", "color": "EAA961",
+     "path": [[0, 2, 0], [20, 2, 0], [23, 0, 4], [60, 0, 4]]},
+    {"id": "nell", "name": "Nell", "role": "the understudy", "shape": "square", "color": "D76B72",
+     "path": [[0, 3, 2], [24, 3, 2], [27, 1, 1], [33, 1, 1], [36, 2, 3], [42, 2, 3], [45, 3, 2], [60, 3, 2]]},
+    {"id": "gus", "name": "Gus", "role": "the stage manager", "shape": "triangle", "color": "6FB58A",
+     "path": [[0, 0, 1], [34, 0, 1], [37, 1, 0], [60, 1, 0]]}
+   ],
+   "events": [
+    {"id": "e1", "t": 12, "actor": "rex", "zone": 2, "kind": "action", "text": "Rex puts his script in the dressing-table drawer."},
+    {"id": "e2", "t": 18, "actor": "nell", "zone": 3, "kind": "talk", "text": "Nell, in the stalls: \"One night. Just one night as the lead.\""},
+    {"id": "e3", "t": 30, "actor": "nell", "zone": 1, "kind": "action", "text": "Nell pulls the main fuse. Every light goes out."},
+    {"id": "e4", "t": 39, "actor": "nell", "zone": 2, "kind": "action", "text": "In the dark, Nell takes Rex's script from the drawer."},
+    {"id": "e5", "t": 40, "actor": "gus", "zone": 1, "kind": "action", "text": "Gus finds the fuse pulled and pushes it back in. Lights up."}
+   ],
+   "objects": [
+    {"id": "drawer", "zone": 2, "spot": 1, "name": "Dressing-table drawer", "states": [[0, "Make-up and a comb.", ""], [13, "Rex's script, dog-eared.", ""], [40, "Make-up, a comb - and no script.", "k_gone"]]},
+    {"id": "fuse", "zone": 1, "spot": 4, "name": "Main fuse", "states": [[0, "In place.", ""], [31, "Pulled out. A smear of greasepaint on the handle.", "k_paint"], [41, "Back in place. The greasepaint smear is still there.", "k_paint"]]},
+    {"id": "bag", "zone": 3, "spot": 2, "name": "Nell's bag", "states": [[0, "A water bottle and a stage-makeup tin.", ""], [46, "A water bottle, a makeup tin, and a dog-eared script.", "k_bag"]]}
+   ],
+   "clues": {
+    "k_gone": {"kind": "object", "text": "From 0:40 Rex's script is gone from the drawer."},
+    "k_paint": {"kind": "object", "text": "The fuse handle is smeared with greasepaint."},
+    "k_bag": {"kind": "object", "text": "After 0:46 Rex's script is in Nell's bag."}
+   },
+   "solution": {"culprit": "nell", "moment": "e4", "evidence": ["k_bag", "k_paint"]},
+   "reveal": "Freeze at 0:39. The blackout was the cover; the theft was the point. The understudy in the dark at the dressing table has just one night in mind.",
+   "wrong": {"gus": "Gus put the lights back on. He never went near the dressing room.", "rex": "Rex was on the stage the whole time the lights were out."}},
+
+  {"id": "c5", "title": "The Overdue Book", "place": "Hollow Lane Library", "start_zone": 3,
+   "intro": "A rare atlas leaves the library this minute without being stamped out. Who carried it through the door?",
+   "zones": [{"name": "Rare books", "kind": "gallery"}, {"name": "Reading room", "kind": "lounge"}, {"name": "Front desk", "kind": "office"}, {"name": "Entrance", "kind": "hall"}],
+   "suspects": [
+    {"id": "iris", "name": "Iris", "role": "the librarian", "shape": "circle", "color": "5B8FD6",
+     "path": [[0, 2, 1], [60, 2, 1]]},
+    {"id": "cole", "name": "Prof. Cole", "role": "a map collector", "shape": "square", "color": "EAA961",
+     "path": [[0, 1, 0], [20, 1, 0], [23, 0, 2], [32, 0, 2], [35, 1, 0], [60, 1, 0]]},
+    {"id": "tam", "name": "Tam", "role": "a student volunteer", "shape": "triangle", "color": "D76B72",
+     "path": [[0, 0, 3], [36, 0, 3], [39, 2, 3], [44, 2, 3], [47, 3, 1], [60, 3, 1]]}
+   ],
+   "events": [
+    {"id": "e1", "t": 15, "actor": "cole", "zone": 1, "kind": "talk", "text": "Prof. Cole, to his phone: \"I'll have the atlas by tonight, don't worry.\""},
+    {"id": "e2", "t": 28, "actor": "cole", "zone": 0, "kind": "action", "text": "Prof. Cole looks at the atlas, sighs, and puts it back on the shelf."},
+    {"id": "e3", "t": 36, "actor": "tam", "zone": 0, "kind": "action", "text": "Tam slides the atlas into a pile of returns."},
+    {"id": "e4", "t": 41, "actor": "tam", "zone": 2, "kind": "action", "text": "Tam drops the returns on the desk - but keeps one book under an arm."},
+    {"id": "e5", "t": 50, "actor": "tam", "zone": 3, "kind": "talk", "text": "Tam, at the door, to a stranger: \"Here. Cash, like we said.\""}
+   ],
+   "objects": [
+    {"id": "shelf", "zone": 0, "spot": 4, "name": "Rare-book shelf", "states": [[0, "The atlas is in its place.", ""], [37, "A gap where the atlas was.", "k_gap"]]},
+    {"id": "returns", "zone": 2, "spot": 0, "name": "Returns pile", "states": [[0, "Empty tray.", ""], [42, "Six returned paperbacks. No atlas.", "k_returns"]]},
+    {"id": "phone", "zone": 1, "spot": 1, "name": "Prof. Cole's notes", "states": [[0, "A list: 'atlas - ask library to copy pages tonight'.", "k_notes"]]}
+   ],
+   "clues": {
+    "k_gap": {"kind": "object", "text": "From 0:37 the atlas is gone from the shelf."},
+    "k_returns": {"kind": "object", "text": "The returns pile Tam dropped off has no atlas in it."},
+    "k_notes": {"kind": "object", "text": "Prof. Cole only wanted copies of the atlas's pages."}
+   },
+   "solution": {"culprit": "tam", "moment": "e3", "evidence": ["k_returns", "e5"]},
+   "reveal": "Freeze at 0:36. The collector put the atlas back. The helpful volunteer tidying the returns is the one whose pile leaves the room heavier than it arrived.",
+   "wrong": {"cole": "Prof. Cole put the atlas back at 0:28 - and only wanted copies.", "iris": "Iris never leaves the front desk."}},
+
+  {"id": "c6", "title": "The Last Letter", "place": "Bramble Post Office", "start_zone": 0,
+   "intro": "A letter that would change a will goes missing between the counter and the sorting bag. One minute. Three people. One letter.",
+   "zones": [{"name": "Counter", "kind": "office"}, {"name": "Sorting room", "kind": "store"}, {"name": "Street door", "kind": "hall"}, {"name": "Back yard", "kind": "yard"}],
+   "suspects": [
+    {"id": "may", "name": "May", "role": "the postmistress", "shape": "circle", "color": "6FB58A",
+     "path": [[0, 0, 1], [14, 0, 1], [17, 1, 0], [26, 1, 0], [29, 0, 1], [60, 0, 1]]},
+    {"id": "hugo", "name": "Hugo", "role": "the heir who would lose out", "shape": "square", "color": "D76B72",
+     "path": [[0, 2, 0], [30, 2, 0], [33, 1, 3], [38, 1, 3], [41, 3, 1], [60, 3, 1]]},
+    {"id": "dot", "name": "Dot", "role": "the postwoman", "shape": "triangle", "color": "EAA961",
+     "path": [[0, 3, 2], [44, 3, 2], [47, 1, 2], [60, 1, 2]]}
+   ],
+   "events": [
+    {"id": "e1", "t": 8, "actor": "may", "zone": 0, "kind": "action", "text": "May stamps a thick letter addressed to the solicitor's office."},
+    {"id": "e2", "t": 21, "actor": "may", "zone": 1, "kind": "action", "text": "May drops the letter into the sorting bag."},
+    {"id": "e3", "t": 24, "actor": "hugo", "zone": 2, "kind": "talk", "text": "Hugo, by the door: \"If that letter reaches the solicitor, I'm finished.\""},
+    {"id": "e4", "t": 35, "actor": "hugo", "zone": 1, "kind": "action", "text": "Hugo reaches into the sorting bag and pulls out a thick envelope."},
+    {"id": "e5", "t": 44, "actor": "hugo", "zone": 3, "kind": "action", "text": "Hugo drops something into the yard's burning bin."},
+    {"id": "e6", "t": 52, "actor": "dot", "zone": 1, "kind": "talk", "text": "Dot, emptying the bag: \"That's odd - the solicitor's letter was logged, but it isn't here.\""}
+   ],
+   "objects": [
+    {"id": "bag", "zone": 1, "spot": 4, "name": "Sorting bag", "states": [[0, "Empty.", ""], [22, "A thick letter to the solicitor on top.", ""], [36, "Postcards and bills. The thick letter is gone.", "k_bag"]]},
+    {"id": "log", "zone": 0, "spot": 2, "name": "Post log", "states": [[0, "Blank page.", ""], [9, "'Solicitor - thick letter - stamped 0:08 - May.'", "k_log"]]},
+    {"id": "bin", "zone": 3, "spot": 0, "name": "Burning bin", "states": [[0, "Cold ashes.", ""], [45, "A charred corner of a thick envelope with a solicitor's address.", "k_ash"]]}
+   ],
+   "clues": {
+    "k_bag": {"kind": "object", "text": "From 0:36 the solicitor's letter is gone from the sorting bag."},
+    "k_log": {"kind": "object", "text": "The post log shows the letter arrived and was stamped."},
+    "k_ash": {"kind": "object", "text": "After 0:45 the burnt corner of the solicitor's envelope is in the yard bin."}
+   },
+   "solution": {"culprit": "hugo", "moment": "e4", "evidence": ["k_ash", "e3"]},
+   "reveal": "Freeze at 0:35. The postmistress did her job; the postwoman only found it missing. The hand in the sorting bag belongs to the one person who needed the letter never to arrive.",
+   "wrong": {"may": "May logged the letter and put it in the bag at 0:21. She was at the counter when it vanished.", "dot": "Dot was in the yard until 0:44 - the letter was gone by then."}}
+ ]
+}

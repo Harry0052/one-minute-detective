@@ -1,0 +1,10 @@
+One-Minute Detective content report: each case as a puzzle.
+
+  The Moonstone      OK    7 events; per room: Lobby 1, Gallery 4, Cloakroom 2, Office 3; one room enough: no; accusations tried 210, solving 2 (all exact: yes); reference: 3 stars; hints only: solved in 3 hints
+  The Vanishing Cake OK    6 events; per room: Kitchen 2, Judges' table 4, Pantry 2, Back door 1; one room enough: no; accusations tried 162, solving 2 (all exact: yes); reference: 3 stars; hints only: solved in 3 hints
+  The Stopped Clock  OK    5 events; per room: Platform 1, Clock tower 4, Ticket office 1, Waiting room 2; one room enough: no; accusations tried 120, solving 1 (all exact: yes); reference: 3 stars; hints only: solved in 3 hints
+  Lights Out         OK    5 events; per room: Stage 0, Fuse room 3, Dressing room 3, Stalls 2; one room enough: no; accusations tried 120, solving 2 (all exact: yes); reference: 3 stars; hints only: solved in 3 hints
+  The Overdue Book   OK    5 events; per room: Rare books 3, Reading room 2, Front desk 2, Entrance 1; one room enough: no; accusations tried 120, solving 2 (all exact: yes); reference: 3 stars; hints only: solved in 3 hints
+  The Last Letter    OK    6 events; per room: Counter 2, Sorting room 4, Street door 1, Back yard 2; one room enough: no; accusations tried 162, solving 2 (all exact: yes); reference: 3 stars; hints only: solved in 3 hints
+
+RESULT: every case is a fair puzzle: you must move and rewind, only the exact answer solves, hints alone get there

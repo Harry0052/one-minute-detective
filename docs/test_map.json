@@ -1,0 +1,58 @@
+{
+	"title": "One-Minute Detective",
+	"sweeps": [
+		{"label": "Every case is a fair puzzle (content report)", "file": "docs/minute_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every case is a fair puzzle"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Rewind restores all actor positions and clue states correctly.",
+			"how": "Where every suspect stands and what every object shows are pure functions of the time, so any rewind (to 0:00, ten seconds back, or to a timeline marker) restores them exactly. What the detective has seen and found is kept.",
+			"tests": ["test_minute.gd::test_t01_rewinding_restores_the_world_exactly", "test_minute.gd::test_random_play_never_breaks_a_case"],
+			"bot": ["back to 0:00", "every suspect is drawn where they started", "and nothing seen is forgotten", "ten seconds back from"]},
+		{"id": "T02", "text": "Timeline playback always reproduces same event order.",
+			"tests": ["test_minute.gd::test_t02_the_minute_plays_in_the_same_order_at_any_speed", "test_minute.gd::test_t05_a_case_left_mid_minute_comes_back_exactly"],
+			"bot": ["slow motion runs at half speed"]},
+		{"id": "T03", "text": "Inspecting cannot skip events.",
+			"how": "Inspecting never moves the clock, and however the minute is stepped, every event happens exactly once per pass.",
+			"tests": ["test_minute.gd::test_t03_inspecting_stops_time_and_nothing_is_ever_skipped"],
+			"bot": ["the inspection is read out", "and the clock hasn't moved"]},
+		{"id": "T04", "text": "One right accusation only.",
+			"how": "Every combination of suspect, clue and moment the reference detective could choose is tried: only the solution's suspect and moment with a proving clue solve. Accusing with something not yet found is refused and costs nothing.",
+			"tests": ["test_minute.gd::test_t04_only_the_exact_solution_solves", "test_minute.gd::test_wrong_accusations_cost_stars_once_each"],
+			"bot": ["Accuse waits until who, clue and moment are chosen", "the wrong accusation is counted", "the case goes on", "and its lesson is shown", "case closed"]},
+		{"id": "T05", "text": "Save resumes case.",
+			"tests": ["test_minute.gd::test_t05_a_case_left_mid_minute_comes_back_exactly", "test_flow.gd::test_full_screen_flow_and_state_machine", "test_minute.gd::test_a_damaged_save_is_repaired"],
+			"bot": ["the minute stops when the app goes to the background", "the exact second is on disk", "and what was seen"]},
+		{"id": "T06", "text": "Color clues have icons.",
+			"how": "Every kind of moment (seen, heard, movement, found) has an icon as well as a colour, in the scene's bubbles, on the timeline, in the clue sheet and in the accusation. Every suspect has a shape (circle, square, triangle) and an initial as well as a colour. On every screen the play-test bot visits, at every size and with larger text, every visible label and button is at least 13 px with a contrast of at least 4.5:1 (3:1 for large text).",
+			"tests": ["test_minute.gd::test_the_content_matches_the_blueprint", "test_minute.gd::test_every_case_is_well_made"],
+			"bot": ["no two suspects share a shape", "home: no text smaller than", "case: every text has enough contrast", "AccuseModal: every text has enough contrast", "ClueSheetModal: every text has enough contrast", "board: every text has enough contrast"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["a new player is offered PLAY"]},
+		{"case": "First tutorial", "bot": ["the first case is guided", "the guide points at play", "the guide points at the gallery", "the guide steps aside"], "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification is sent mid-minute. A real call needs a device.", "bot": ["the minute stops when the app goes to the background"]},
+		{"case": "App background then resume", "bot": ["the exact second is on disk"], "tests": ["test_kit.gd::test_flush_saves_every_change_even_without_commit", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Pause freezes the minute", "bot": ["a second paused, and the minute hasn't moved", "and the minute runs on"], "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "how": "An object inspected twice gives its clue once; the same wrong accusation twice costs once; a solved case pays once; random presses are part of the soak.", "tests": ["test_minute.gd::test_wrong_accusations_cost_stars_once_each", "test_minute.gd::test_cases_open_in_order_and_pay_once"], "soak": true},
+		{"case": "Swipe off-screen", "how": "Only taps act in a case; the soak drags touches past the edges of the screen.", "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; layouts are checked from 9:16 phones to a 3:4 tablet.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "The minute runs on a fixed 1/60 s step whatever the frame rate, and the same events happen in the same order at any step size.", "tests": ["test_minute.gd::test_t02_the_minute_plays_in_the_same_order_at_any_speed"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "dragging the SFX slider lowers the volume"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_minute.gd::test_a_damaged_save_is_repaired"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine", "test_minute.gd::test_cases_open_in_order_and_pay_once"], "bot": ["a closed case opens fresh to play again"]},
+		{"case": "Completion twice in one frame", "how": "Closing the same solved case twice pays once.", "tests": ["test_minute.gd::test_cases_open_in_order_and_pay_once", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: thousands of random plays, walks, inspections, rewinds, revisits, accusations and hints per case, checking the state stays in bounds and sound, and that a case is only ever solved having seen its moment.", "tests": ["test_minute.gd::test_random_play_never_breaks_a_case"]},
+		{"case": "One room is never enough (design)", "how": "In every case, standing in any one room for the whole minute and inspecting everything there never gives both the moment and a proving clue.", "tests": ["test_minute.gd::test_one_room_is_never_enough"]},
+		{"case": "Spoilery hints (blueprint risk)", "how": "No hint names the culprit, checked for every hint in every case; following hints alone solves every case.", "tests": ["test_minute.gd::test_hints_point_without_naming_the_culprit"], "bot": ["a hint costs a token", "a room is marked"]}
+	],
+	"not_tested": [
+		"Play on a physical phone, and watching new players.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

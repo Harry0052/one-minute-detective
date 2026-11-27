@@ -1,0 +1,19 @@
+{
+ "_comment": "Numbers not tied to one case. walk: seconds of the minute it takes the detective to cross to another room (seeing nothing on the way). Tools open as cases are solved.",
+ "minute": 60.0,
+ "walk": 1.5,
+ "rewind_seconds": 10.0,
+ "hint_tokens": {"start": 2, "per_case": 1},
+ "stars": {"best": 3, "per_wrong": 1, "lowest": 1},
+ "tools": [
+  {"id": "slow", "name": "Slow motion", "after": "c1", "text": "Plays the minute at half speed."},
+  {"id": "skip_back", "name": "Ten seconds back", "after": "c2", "text": "Jumps back ten seconds without starting over."},
+  {"id": "board", "name": "Evidence board links", "after": "c3", "text": "The case board links each clue to the suspect it points at."}
+ ],
+ "kinds": {
+  "action": {"name": "Seen", "color": "D76B72", "icon": "eye"},
+  "talk": {"name": "Heard", "color": "EAA961", "icon": "speech"},
+  "move": {"name": "Movement", "color": "8FB3D9", "icon": "steps"},
+  "object": {"name": "Found", "color": "9FD3A8", "icon": "glass"}
+ }
+}
